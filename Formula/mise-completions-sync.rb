@@ -1,26 +1,26 @@
 class MiseCompletionsSync < Formula
   desc "Sync shell completions for tools managed by mise"
   homepage "https://github.com/alltuner/mise-completions-sync"
-  version "0.5.22"
+  version "0.5.23"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.22/mise-completions-sync-aarch64-apple-darwin.tar.gz"
-      sha256 "cab12f9ced862d73b2f6da06b02d4c06213899f1ec3d3c9907ed9e849ce60d60"
+      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.23/mise-completions-sync-aarch64-apple-darwin.tar.gz"
+      sha256 "3fdc811d1b4bdf8657211e853532acc32b0d6e04710836a06eb507641cf579b9"
     else
-      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.22/mise-completions-sync-x86_64-apple-darwin.tar.gz"
-      sha256 "c1f7e9f96d179ec6efd48892c59e866c0a282191530ec3c717b71acfb2d71f7f"
+      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.23/mise-completions-sync-x86_64-apple-darwin.tar.gz"
+      sha256 "3ceb74ffd3035efb3b942acba6f3d7a2f8776553e7016c92d00977f617d802b1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.22/mise-completions-sync-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "d88c2850e8e66929ac303f0ca14bb576233b4da7b565f5186d6d6a4048271595"
+      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.23/mise-completions-sync-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "f297a7dea774dfb11c1fbef70cbf090a43796e1cf942cf74471a5bcb387e80d7"
     else
-      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.22/mise-completions-sync-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "021fe403ee16cc7945469ca5adbe5b887cdaa52255e3476c2a73c6fc7b011e86"
+      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.23/mise-completions-sync-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "688e64fc075717173b8dcf0833649323d33a199050e82a7eb48024787434074f"
     end
   end
 

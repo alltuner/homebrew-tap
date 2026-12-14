@@ -1,26 +1,26 @@
 class GitSprout < Formula
   desc "Drop-in git worktree add that clones the tree instead of copying it"
   homepage "https://sprout.alltuner.com"
-  version "0.1.5"
+  version "0.1.6"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.5/git-sprout-aarch64-apple-darwin.tar.gz"
-      sha256 "33d7302d25d92b21dfaa720a0a2610c43bf244d00509079466525db363aa77e7"
+      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.6/git-sprout-aarch64-apple-darwin.tar.gz"
+      sha256 "e81e91ef155935eb5a5a9f2db5d6a21b21e8b00f5fcca916eb3dc5eee101b16a"
     else
-      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.5/git-sprout-x86_64-apple-darwin.tar.gz"
-      sha256 "1fbf1d8ba8e6d47e5573f82129d429db7c81834f22088836fb1ad57d474e9d25"
+      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.6/git-sprout-x86_64-apple-darwin.tar.gz"
+      sha256 "45df72bf4b7b75628a86bd3037f7b408e2314c46c931d0e1f5ca6ef71f21a146"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.5/git-sprout-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "f69b97d877ecb1d0d7f4637776ff62268c394b1dce8f1972eea0ca07e25aad5f"
+      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.6/git-sprout-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "91e69471dbf8d2edcd5ca857feaebab0fc2c9222cb9f48cef4faa4d13e55d31d"
     else
-      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.5/git-sprout-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "632269b437296b93f008a0738855105a870a974554e8588dde3baec53136c331"
+      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.6/git-sprout-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "197a18176c911be8f425b89aa0d772edbe1145edd9e31ef0791d592c9fe6c141"
     end
   end
 

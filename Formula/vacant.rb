@@ -1,26 +1,26 @@
 class Vacant < Formula
   desc "Fast domain availability checker via authoritative DNS"
   homepage "https://github.com/alltuner/vacant"
-  version "0.4.21"
+  version "0.4.22"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/vacant/releases/download/vacant-v0.4.21/vacant-aarch64-apple-darwin.tar.gz"
-      sha256 "e87419f9b7fd4ea65db5ece351405887816dcaff458d5dcc6a4692aa5f48b3da"
+      url "https://github.com/alltuner/vacant/releases/download/vacant-v0.4.22/vacant-aarch64-apple-darwin.tar.gz"
+      sha256 "a2affa96ee96e99d067da2ab76f9f89391ed624952c31ca8a689d8c2100ba3e5"
     else
-      url "https://github.com/alltuner/vacant/releases/download/vacant-v0.4.21/vacant-x86_64-apple-darwin.tar.gz"
-      sha256 "5ff00abca4afd944a3d7f655fdc26191b5e0850a96afe5077a9826489a280083"
+      url "https://github.com/alltuner/vacant/releases/download/vacant-v0.4.22/vacant-x86_64-apple-darwin.tar.gz"
+      sha256 "6b4b985c59b9ff41312064ce897090573f8469107061fcf4c72e13c0b358e8fa"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/vacant/releases/download/vacant-v0.4.21/vacant-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "1a8b164ae24aa6d02e8855358ef1e70775af983bd634d6d8e9e72231a29268a4"
+      url "https://github.com/alltuner/vacant/releases/download/vacant-v0.4.22/vacant-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "82ddc9b99755c50b16f496d2af57fcd36a31e89e7d695bab68eae4d5f4527b54"
     else
-      url "https://github.com/alltuner/vacant/releases/download/vacant-v0.4.21/vacant-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "fc06031ebc7e705974aa001504cd50866a07d6754a2a1c20d808c0a5c5fd876f"
+      url "https://github.com/alltuner/vacant/releases/download/vacant-v0.4.22/vacant-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "65650b21599592571a9992a502fc872cbf6ef023a90fde998e52df08863fa88e"
     end
   end
 

@@ -1,26 +1,26 @@
 class MiseCompletionsSync < Formula
   desc "Sync shell completions for tools managed by mise"
   homepage "https://mise-completions.alltuner.com/"
-  version "0.5.25"
+  version "0.5.26"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.25/mise-completions-sync-aarch64-apple-darwin.tar.gz"
-      sha256 "4565b5e018ce61fbda235830087ce8c53779a3412dbc1dd2749629e84acc627e"
+      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.26/mise-completions-sync-aarch64-apple-darwin.tar.gz"
+      sha256 "4354ff18e2e758da2b6b2f3908061120fa7c38a2ff0d0fac6bb4fe2730addc77"
     else
-      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.25/mise-completions-sync-x86_64-apple-darwin.tar.gz"
-      sha256 "0ca10a17ad69fac75feda099f62e05f996d2da0c3449d47fc9f6584037099e8f"
+      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.26/mise-completions-sync-x86_64-apple-darwin.tar.gz"
+      sha256 "1bd66f70b776a1deb594b15861d2dc6bfaf09f69c105eeb5c658049c9fd1cc26"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.25/mise-completions-sync-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "5cde40f78fbc26cec0789bdc62fbf2799065fcf6a36afa47abbbf5ccfbcd546e"
+      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.26/mise-completions-sync-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "dfc3298a5919fde8cba109438fea911faebf0168fc0b8d498b6b8f0dff7e624b"
     else
-      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.25/mise-completions-sync-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1dbf6a1bee1e352936ccc2c30f21e5bf97609e0763aedc0de209d821ffb1be6d"
+      url "https://github.com/alltuner/mise-completions-sync/releases/download/v0.5.26/mise-completions-sync-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "928d73d91cc4d353d0b9f4fb6b634983739831b794d6bcacddd6e17a5c7b5091"
     end
   end
 

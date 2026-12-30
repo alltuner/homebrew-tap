@@ -39,6 +39,12 @@ brew upgrade --cask factoryfloor
 brew upgrade vacant
 ```
 
+## Testing
+
+CI installs, tests and audits every formula on macOS and Linux, and audits the cask.
+
+Every formula states its `version` explicitly, because Homebrew cannot read the version from every release archive name. The audit skips its `version` check (`--except=version`), which calls the line redundant where Homebrew can read it.
+
 ## License
 
 [MIT](LICENSE)

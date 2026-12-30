@@ -1,0 +1,85 @@
+# ABOUTME: Installs, tests and audits every formula and cask in this tap with real Homebrew.
+# ABOUTME: Formulas run on macOS and Linux; the shim checks run only for git-sprout.
+name: Test
+
+on:
+  push:
+    branches: [main]
+    paths: ["Formula/**", "Casks/**", ".github/workflows/test.yml"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      formulae: ${{ steps.list.outputs.formulae }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: list
+        run: |
+          names=$(basename -s .rb Formula/*.rb | jq -R . | jq -sc .)
+          echo "formulae=$names" >> "$GITHUB_OUTPUT"
+
+  formula:
+    needs: discover
+    name: ${{ matrix.formula }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        formula: ${{ fromJSON(needs.discover.outputs.formulae) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
+      - name: Install
+        run: brew install --formula alltuner/tap/${{ matrix.formula }}
+      - name: Test
+        run: brew test alltuner/tap/${{ matrix.formula }}
+      - name: Audit
+        run: brew audit --formula --strict --except=version alltuner/tap/${{ matrix.formula }}
+      - name: git shim
+        if: ${{ !cancelled() && matrix.formula == 'git-sprout' }}
+        run: |
+          prefix=$(brew --prefix)
+          shim_dir=$prefix/opt/git-sprout/libexec/shim
+
+          test "$(realpath "$shim_dir/git")" = "$(realpath "$prefix/bin/git-sprout")"
+          "$shim_dir/git" --version | grep -E '^git version '
+
+          export PATH="$shim_dir:$PATH"
+          git-sprout shim status
+
+          git config --global user.name ci
+          git config --global user.email ci@example.com
+          git config --global init.defaultBranch main
+          scratch=$(mktemp -d)
+          git init "$scratch/repo"
+          cd "$scratch/repo"
+          echo hello > file.txt
+          git add file.txt
+          git commit -m init
+          git worktree add "$scratch/wt" -b feature
+          test "$(cat "$scratch/wt/file.txt")" = hello
+          test -z "$(git -C "$scratch/wt" status --porcelain)"
+          git worktree list
+
+  cask:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
+      - run: brew audit --cask --strict alltuner/tap/factoryfloor
+
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
+      - run: brew style alltuner/tap

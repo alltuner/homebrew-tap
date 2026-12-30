@@ -45,7 +45,7 @@ jobs:
       - name: Audit
         run: brew audit --formula --strict alltuner/tap/${{ matrix.formula }}
       - name: git shim
-        if: matrix.formula == 'git-sprout'
+        if: ${{ !cancelled() && matrix.formula == 'git-sprout' }}
         run: |
           prefix=$(brew --prefix)
           shim_dir=$prefix/opt/git-sprout/libexec/shim

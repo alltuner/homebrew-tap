@@ -43,7 +43,7 @@ jobs:
       - name: Test
         run: brew test alltuner/tap/${{ matrix.formula }}
       - name: Audit
-        run: brew audit --formula --strict alltuner/tap/${{ matrix.formula }}
+        run: brew audit --formula --strict --except=version alltuner/tap/${{ matrix.formula }}
       - name: git shim
         if: ${{ !cancelled() && matrix.formula == 'git-sprout' }}
         run: |

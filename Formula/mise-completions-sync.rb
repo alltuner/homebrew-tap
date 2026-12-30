@@ -1,6 +1,7 @@
 class MiseCompletionsSync < Formula
   desc "Sync shell completions for tools managed by mise"
   homepage "https://mise-completions.alltuner.com/"
+  version "0.5.29"
   license "MIT"
 
   on_macos do

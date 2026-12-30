@@ -39,6 +39,10 @@ brew upgrade --cask factoryfloor
 brew upgrade vacant
 ```
 
+## Testing
+
+CI installs, tests and audits every formula on macOS and Linux, and audits the cask.
+
 ## License
 
 [MIT](LICENSE)

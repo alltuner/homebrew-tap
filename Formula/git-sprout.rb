@@ -1,35 +1,52 @@
 class GitSprout < Formula
   desc "Drop-in git worktree add that clones the tree instead of copying it"
   homepage "https://sprout.alltuner.com"
-  version "0.1.9"
+  version "0.1.10"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.9/git-sprout-aarch64-apple-darwin.tar.gz"
-      sha256 "47aeb3fae06a99fe645a916756838c571b89173e85cdc8b0c4b2047d52fe0020"
+      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.10/git-sprout-aarch64-apple-darwin.tar.gz"
+      sha256 "063e95857fedfc230a60aaa8faf7b9f02e20c095a5670f19ac3eaae5c5bb9154"
     else
-      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.9/git-sprout-x86_64-apple-darwin.tar.gz"
-      sha256 "7fc225a3b464b0dee467a4ea15c1000d29ba814c16a719d2f732cfa4c62918b2"
+      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.10/git-sprout-x86_64-apple-darwin.tar.gz"
+      sha256 "071f91dedb6bfb1473b50405d3a4fa68d66313f73c22ce23833dfb6ac2d9aede"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.9/git-sprout-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "4a5ec3ad4d7e01ddbfc1706c132e01892afb76c076fd21c0af90f8f7b2c7ccc1"
+      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.10/git-sprout-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "be718a40928ff4152e91eeb4dbebaeea80142bc49c92f38f797ef334ffd598f1"
     else
-      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.9/git-sprout-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "0cf7f26e7ee30b9265b4f6eebcf916247c1d45d6b281bb68b9dd64b29cead8f5"
+      url "https://github.com/alltuner/git-sprout/releases/download/git-sprout-v0.1.10/git-sprout-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f3f341e98973767f1161324763cdd25cf953c6541fb17b2d1d2129e324de5ee8"
     end
   end
 
   def install
     bin.install "git-sprout"
     bin.install "git-worktree-fast"
+    # A link named git to git-sprout. It stays out of bin: a user opts in by
+    # putting this directory first on PATH.
+    (libexec/"shim").install_symlink bin/"git-sprout" => "git"
+  end
+
+  def caveats
+    <<~EOS
+      To send the `git worktree add` that editors, agents and scripts run to
+      git-sprout, put the shim first on PATH:
+
+        export PATH="#{opt_libexec}/shim:$PATH"
+
+      Then run `git sprout shim status` to check it.
+    EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/git-sprout --version")
+    shim = libexec/"shim/git"
+    assert_predicate shim, :symlink?
+    assert_equal (bin/"git-sprout").realpath, shim.realpath
   end
 end
